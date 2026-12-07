@@ -6,7 +6,9 @@ if len(sys.argv) != 4:
              'Transcribes a SOLO PIANO recording with the Kong/ByteDance piano model and detects beats.')
 audio, out = sys.argv[1], sys.argv[2]
 y, _ = librosa.load(audio, sr=sample_rate, mono=True)
-tr = PianoTranscription(device='cuda' if torch.cuda.is_available() else 'cpu', checkpoint_path=sys.argv[3])
+device = 'cuda' if torch.cuda.is_available() and torch.cuda.device_count() > 0 else 'cpu'   # both checks: is_available() alone can be True with 0 devices
+print('transcribing on', device)
+tr = PianoTranscription(device=device, checkpoint_path=sys.argv[3])
 res = tr.transcribe(y, out + '.mid')
 notes = [dict(start=float(n['onset_time']), end=float(n['offset_time']), pitch=int(n['midi_note']), amp=float(n['velocity']) / 127.0) for n in res['est_note_events']]
 y2, sr = librosa.load(audio, sr=22050)

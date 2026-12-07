@@ -47,7 +47,7 @@ You need:
 - **Python 3.10 or 3.11** (developed on 3.11, Windows 11). Other platforms should work but are untested.
 - **ffmpeg** on your PATH (needed to convert downloaded audio).
 - **About 8 GB of disk** (PyTorch, models, and audio files).
-- **A GPU is optional.** An NVIDIA GPU makes Demucs and the transcription faster; without one they run on the CPU, which is slower (not timed).
+- **A GPU is optional.** An NVIDIA GPU makes Demucs and the transcription faster; without one they run on the CPU, which is slower. Measured on a 4-minute song with no GPU: Demucs about 1 minute, transcription about 4-5 minutes (timed while another job was running, so likely faster alone). CPU results matched the GPU results note for note within 10 ms. The scripts choose the CPU automatically when no usable GPU is found.
 - **A chord chart PDF with a real text layer** - i.e. you can select and copy the chords in a PDF viewer. Scanned images won't work (there is no OCR). Chords must be written **above** the lyric line, with section labels like `Verse 1`, `Chorus`, `Bridge`.
 - **A recording where the piano is prominent.** This matters a lot - see the next section.
 
