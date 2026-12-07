@@ -1,5 +1,8 @@
 """Compare a generated MIDI against the source audio: timing offset and pitch-class agreement."""
 import sys, json, numpy as np, mido, librosa
+if len(sys.argv) < 4:
+    sys.exit('usage: python verify.py <file.mid> <analysis.json> <song.wav> [track,names,comma,separated]\n'
+             'Checks a generated MIDI against the source audio: timing offset and pitch-class agreement.')
 midf, analysis, audio = sys.argv[1], sys.argv[2], sys.argv[3]
 A = json.load(open(analysis)); m = mido.MidiFile(midf)
 print('midi length %.1fs' % m.length)

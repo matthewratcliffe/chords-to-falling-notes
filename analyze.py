@@ -1,6 +1,9 @@
 import sys, json, numpy as np, librosa
 from basic_pitch.inference import predict
 from basic_pitch import ICASSP_2022_MODEL_PATH
+if len(sys.argv) != 4:
+    sys.exit('usage: python analyze.py <piano_stem.wav> <full_mix.wav> <out_analysis.json>\n'
+             'Transcribes the piano stem with Basic Pitch and detects beats in the full mix (use for band recordings).')
 stem = sys.argv[1]; full = sys.argv[2]; out = sys.argv[3]
 model_out, midi, note_events = predict(stem, ICASSP_2022_MODEL_PATH, onset_threshold=0.5, frame_threshold=0.3, minimum_note_length=80)
 notes = [dict(start=float(s), end=float(e), pitch=int(p), amp=float(a)) for s,e,p,a,_ in note_events]

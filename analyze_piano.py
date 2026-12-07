@@ -1,9 +1,12 @@
 """Transcribe solo piano with the ByteDance/Kong model; write the same analysis JSON build.py expects."""
-import sys, json, numpy as np, librosa
+import sys, json, numpy as np, librosa, torch
 from piano_transcription_inference import PianoTranscription, sample_rate, load_audio
+if len(sys.argv) != 4:
+    sys.exit('usage: python analyze_piano.py <audio.wav> <out_analysis.json> <piano_note_checkpoint.pth>\n'
+             'Transcribes a SOLO PIANO recording with the Kong/ByteDance piano model and detects beats.')
 audio, out = sys.argv[1], sys.argv[2]
 y, _ = librosa.load(audio, sr=sample_rate, mono=True)
-tr = PianoTranscription(device='cuda', checkpoint_path=sys.argv[3])
+tr = PianoTranscription(device='cuda' if torch.cuda.is_available() else 'cpu', checkpoint_path=sys.argv[3])
 res = tr.transcribe(y, out + '.mid')
 notes = [dict(start=float(n['onset_time']), end=float(n['offset_time']), pitch=int(n['midi_note']), amp=float(n['velocity']) / 127.0) for n in res['est_note_events']]
 y2, sr = librosa.load(audio, sr=22050)
