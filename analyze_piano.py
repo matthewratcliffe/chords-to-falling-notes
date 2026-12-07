@@ -1,0 +1,12 @@
+"""Transcribe solo piano with the ByteDance/Kong model; write the same analysis JSON build.py expects."""
+import sys, json, numpy as np, librosa
+from piano_transcription_inference import PianoTranscription, sample_rate, load_audio
+audio, out = sys.argv[1], sys.argv[2]
+y, _ = librosa.load(audio, sr=sample_rate, mono=True)
+tr = PianoTranscription(device='cuda', checkpoint_path=sys.argv[3])
+res = tr.transcribe(y, out + '.mid')
+notes = [dict(start=float(n['onset_time']), end=float(n['offset_time']), pitch=int(n['midi_note']), amp=float(n['velocity']) / 127.0) for n in res['est_note_events']]
+y2, sr = librosa.load(audio, sr=22050)
+tempo, beats = librosa.beat.beat_track(y=y2, sr=sr, units='time', start_bpm=60)
+json.dump(dict(notes=notes, beats=[float(b) for b in beats], tempo=float(np.atleast_1d(tempo)[0])), open(out, 'w'))
+print('notes', len(notes), 'pitch range', min(n['pitch'] for n in notes), max(n['pitch'] for n in notes), 'tempo', tempo, 'beats', len(beats))

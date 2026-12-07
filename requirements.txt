@@ -1,0 +1,12 @@
+# Install PyTorch first with a build that matches your machine, e.g. for an NVIDIA GPU:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124
+mido
+pymupdf
+yt-dlp
+demucs
+librosa
+soundfile
+scipy
+numpy<2
+basic-pitch          # only used by analyze.py (band mixes)
+piano_transcription_inference   # used by analyze_piano.py (solo piano)
